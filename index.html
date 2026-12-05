@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VideoEarn — Watch & Share</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-icon">▶</span> VideoEarn</a>
+  <nav><a href="#videos">Videos</a><button class="outline" id="ownerBtn">Owner Login</button></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><span class="eyebrow">YOUR VIDEO SPACE</span>
+      <h1>Watch something<br><em>worth your time.</em></h1>
+      <p>Fresh videos, all in one place. New uploads are added by the VideoEarn owner.</p>
+      <a class="primary link-btn" href="#videos">Explore videos <span>↗</span></a>
+    </div>
+    <div class="hero-art"><div class="orb"></div><div class="play-card"><span>▶</span><small>VIDEOEARN</small></div><div class="float-tag">NEW VIDEOS<br><b>EVERY WEEK</b></div></div>
+  </section>
+  <section id="videos" class="section">
+    <div class="section-head"><div><span class="eyebrow">THE LIBRARY</span><h2>Latest videos</h2></div><span id="videoCount" class="muted">Loading…</span></div>
+    <div id="videoGrid" class="video-grid"></div>
+  </section>
+  <section class="notice"><b>Creator note</b><span>VideoEarn is your own video website. Uploads are owner-only; visitors can watch videos.</span></section>
+</main>
+<footer>© <span id="year"></span> VideoEarn <span>Made for creators.</span></footer>
+
+<div class="modal hidden" id="loginModal"><div class="modal-card">
+  <button class="close" data-close>×</button><span class="eyebrow">PRIVATE AREA</span><h2>Owner login</h2>
+  <p class="muted">Only you can upload and manage videos.</p>
+  <form id="loginForm"><label>Admin password<input id="password" type="password" required autocomplete="current-password"></label><button class="primary" type="submit">Sign in</button></form>
+  <p class="error" id="loginError"></p>
+</div></div>
+
+<div class="modal hidden" id="adminModal"><div class="modal-card admin-card">
+  <button class="close" data-close>×</button><span class="eyebrow">CREATOR STUDIO</span><h2>Your dashboard</h2>
+  <div class="stats"><div><small>VIDEOS</small><b id="statVideos">0</b></div><div><small>TOTAL VIEWS</small><b id="statViews">0</b></div><div><small>ESTIMATED EARNINGS</small><b>Not connected</b></div></div>
+  <p class="small-note">Views are counted by this starter app. Earnings are not paid or generated yet. Connect an approved ad network and payment account to earn real money.</p>
+  <form id="uploadForm" class="upload-form">
+    <h3>Upload a video</h3>
+    <label>Video title<input name="title" maxlength="100" required placeholder="Enter video title"></label>
+    <label>Description<textarea name="description" maxlength="1000" rows="3" placeholder="Tell viewers about this video"></textarea></label>
+    <label>Choose video file<input name="video" type="file" accept="video/*" required></label>
+    <button class="primary" type="submit" id="uploadBtn">Upload video</button>
+    <p class="error" id="uploadError"></p>
+  </form>
+  <div class="manage"><div class="manage-head"><h3>Manage videos</h3><button class="outline" id="logoutBtn">Log out</button></div><div id="manageList"></div></div>
+</div></div>
+<script src="/app.js"></script>
+</body></html>
